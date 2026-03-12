@@ -1,0 +1,112 @@
+OMP: Info #276: omp_set_nested routine deprecated, please use omp_set_max_active_levels instead.
+INFO:     Started server process [45099]
+INFO:     Waiting for application startup.
+2026-02-19 15:25:37,634 - INFO - 🚀 AI Stylist API starting...
+2026-02-19 15:25:37,640 - INFO - 📊 Supabase: https://exfigcstzthqyaaretpm.supabase.co
+2026-02-19 15:25:37,646 - INFO - 🔍 FAISS: 7522 vectors loaded
+2026-02-19 15:25:37,657 - INFO - Using device: mps
+2026-02-19 15:25:37,657 - INFO - Loading FashionCLIP model: patrickjohncyh/fashion-clip
+2026-02-19 15:25:38,716 - INFO - FashionCLIP model loaded successfully
+2026-02-19 15:25:38,716 - INFO - 🎨 FashionCLIP embedder loaded
+2026-02-19 15:25:38,716 - INFO - 🔐 Sentry: ✅ Enabled
+2026-02-19 15:25:38,716 - INFO - ✅ Startup complete
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8011 (Press CTRL+C to quit)
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/uvicorn/protocols/http/httptools_impl.py", line 419, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 84, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/sentry_sdk/integrations/starlette.py", line 364, in _sentry_patched_asgi_app
+    return await middleware(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/sentry_sdk/integrations/asgi.py", line 146, in _run_asgi3
+    return await self._run_app(scope, receive, send, asgi_version=3)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/sentry_sdk/integrations/asgi.py", line 241, in _run_app
+    raise exc from None
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/sentry_sdk/integrations/asgi.py", line 234, in _run_app
+    return await self.app(
+           ^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/starlette/applications.py", line 123, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/sentry_sdk/integrations/starlette.py", line 157, in _create_span_call
+    return await old_call(app, scope, new_receive, new_send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 181, in __call__
+    await response(scope, receive, send)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'dict' object is not callable
+INFO:     127.0.0.1:55817 - "POST /api/wardrobe/upload HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/uvicorn/protocols/http/httptools_impl.py", line 419, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 84, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/sentry_sdk/integrations/starlette.py", line 364, in _sentry_patched_asgi_app
+    return await middleware(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/sentry_sdk/integrations/asgi.py", line 146, in _run_asgi3
+    return await self._run_app(scope, receive, send, asgi_version=3)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/sentry_sdk/integrations/asgi.py", line 241, in _run_app
+    raise exc from None
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/sentry_sdk/integrations/asgi.py", line 234, in _run_app
+    return await self.app(
+           ^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/starlette/applications.py", line 123, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/sentry_sdk/integrations/starlette.py", line 157, in _create_span_call
+    return await old_call(app, scope, new_receive, new_send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 181, in __call__
+    await response(scope, receive, send)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'dict' object is not callable
+INFO:     127.0.0.1:55819 - "POST /api/wardrobe/upload HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/uvicorn/protocols/http/httptools_impl.py", line 419, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 84, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/sentry_sdk/integrations/starlette.py", line 364, in _sentry_patched_asgi_app
+    return await middleware(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/sentry_sdk/integrations/asgi.py", line 146, in _run_asgi3
+    return await self._run_app(scope, receive, send, asgi_version=3)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/sentry_sdk/integrations/asgi.py", line 241, in _run_app
+    raise exc from None
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/sentry_sdk/integrations/asgi.py", line 234, in _run_app
+    return await self.app(
+           ^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/starlette/applications.py", line 123, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/sentry_sdk/integrations/starlette.py", line 157, in _create_span_call
+    return await old_call(app, scope, new_receive, new_send, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 181, in __call__
+    await response(scope, receive, send)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'dict' object is not callable
+INFO:     127.0.0.1:55820 - "POST /api/wardrobe/upload HTTP/1.1" 500 Internal Server Error
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-02-19 15:25:43,844 - INFO - 👋 AI Stylist API shutting down...
+INFO:     Application shutdown complete.
+INFO:     Finished server process [45099]

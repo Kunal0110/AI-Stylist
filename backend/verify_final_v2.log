@@ -1,0 +1,20 @@
+🚀 Starting server...
+✅ Server is up.
+
+🦠 TC3: Malware Checks
+📤 Uploading malware.jpg...
+✅ Blocked successfully! Response: {'detail': 'Security check failed: Invalid file header or malicious content detected.'}
+
+🐱 TC1: Cat Photo (Graceful Handling)
+📤 Uploading cat.jpg...
+⏳ Polling job 8fb31b83-1edc-48b1-aa95-ddc6d508cbd0...
+   Status: pending
+   Status: pending
+   Status: pending
+   Status: analyzed
+⚠️ Job status: analyzed
+
+👖 TC2: Pants Photo (Landmarks Created)
+📤 Uploading pants.jpg...
+❌ Upload failed: {"detail":"Security check failed: Invalid file header or malicious content detected."}
+🛑 Stopping server...

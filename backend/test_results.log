@@ -1,0 +1,12 @@
+
+🐱 TC1: Cat Photo (Graceful Handling)
+📤 Uploading cat.jpg...
+❌ Upload failed: Internal Server Error
+
+jw👖 TC2: Pants Photo (Landmarks Created)
+📤 Uploading pants.jpg...
+❌ Upload failed: Internal Server Error
+
+🦠 TC3: Malware Checks
+📤 Uploading malware.jpg...
+❌ Failed to block! Status: 500

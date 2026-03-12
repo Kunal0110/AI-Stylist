@@ -1,0 +1,45 @@
+# FastAPI
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# Supabase
+supabase==2.15.1
+
+# Celery + Redis
+celery==5.3.4
+redis==5.0.1
+
+# Web scraping
+scrapy==2.11.0
+beautifulsoup4==4.12.3
+robotexclusionrulesparser==1.7.1
+lxml==5.1.0
+
+# ML
+sentence-transformers==3.0.1
+torch==2.6.0
+pillow==10.4.0
+opencv-python==4.9.0.80
+transformers==4.46.0
+faiss-cpu==1.9.0.post1
+imagehash==4.3.1
+
+# Data processing
+pydantic==2.10.5
+pandas==2.2.3
+
+# OpenAI & Gemini
+openai==1.10.0
+google-generativeai==0.8.6
+
+# Monitoring
+sentry-sdk==1.40.0
+
+# Testing
+pytest==8.0.0
+httpx==0.26.0
+
+# Utilities
+python-dotenv==1.0.1
+requests==2.31.0

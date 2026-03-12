@@ -1,0 +1,121 @@
+name: Daily Product Scraping
+
+on:
+  schedule:
+    # Run daily at 2 AM UTC (9 PM EST)
+    - cron: '0 2 * * *'
+  workflow_dispatch:  # Allow manual triggers
+
+env:
+  SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+  SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+  SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+
+jobs:
+  scrape-shopify-stores:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        store:
+          - { domain: 'everlane.com', name: 'everlane' }
+          - { domain: 'outdoorvoices.com', name: 'outdoor_voices' }
+          - { domain: 'allbirds.com', name: 'allbirds' }
+          - { domain: 'girlfriend.com', name: 'girlfriend_collective' }
+          - { domain: 'richer-poorer.com', name: 'richer_poorer' }
+          - { domain: 'marinelayer.com', name: 'marine_layer' }
+          - { domain: 'taylorstitch.com', name: 'taylor_stitch' }
+          - { domain: 'pistollake.com', name: 'pistol_lake' }
+      fail-fast: false  # Continue even if one store fails
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      
+      - name: Install dependencies
+        run: |
+          cd backend
+          pip install -r requirements.txt
+      
+      - name: Run scraper for ${{ matrix.store.name }}
+        run: |
+          cd backend
+          python scrape_single_store.py ${{ matrix.store.name }}
+        timeout-minutes: 30
+      
+      - name: Upload scraping logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scrape-logs-${{ matrix.store.name }}
+          path: backend/*.log
+          retention-days: 7
+  
+  summarize-results:
+    runs-on: ubuntu-latest
+    needs: scrape-shopify-stores
+    if: always()
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          cd backend
+          pip install supabase python-dotenv
+      
+      - name: Generate scraping summary
+        run: |
+          cd backend
+          python -c "
+          from supabase import create_client
+          import os
+          from datetime import datetime
+          
+          supabase = create_client(
+              os.environ['SUPABASE_URL'],
+              os.environ['SUPABASE_SERVICE_KEY']
+          )
+          
+          # Get product counts by source
+          result = supabase.table('product_sources').select('source', count='exact').execute()
+          
+          print(f'📊 Daily Scrape Summary - {datetime.now().strftime(\"%Y-%m-%d\")}')
+          print(f'Total Products: {result.count}')
+          print()
+          
+          # Breakdown by source
+          sources = supabase.table('product_sources').select('source').execute()
+          from collections import Counter
+          counts = Counter([p['source'] for p in sources.data])
+          
+          for source, count in sorted(counts.items(), key=lambda x: x[1], reverse=True):
+              print(f'  {source}: {count}')
+          " > scrape_summary.txt
+          
+          cat scrape_summary.txt
+      
+      - name: Upload summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: scrape-summary
+          path: backend/scrape_summary.txt
+          retention-days: 30
+      
+      - name: Notify on failure
+        if: failure()
+        run: |
+          echo "⚠️ Scraping job failed. Check logs for details."
+          # Add Slack/Discord notification here if desired

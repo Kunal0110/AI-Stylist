@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/lalithkunalbachu/Documents/ML/Capstone/AI Stylist/backend/scrape_size_charts.py", line 10, in <module>
+    from size_chart_scraper import SizeChartScraper
+ModuleNotFoundError: No module named 'size_chart_scraper'
+zsh: command not found: timeout

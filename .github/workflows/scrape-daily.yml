@@ -1,0 +1,57 @@
+name: Daily Scraper
+
+on:
+  schedule:
+    - cron: '0 2 * * *'  # 2 AM UTC daily
+  workflow_dispatch:  # Manual trigger
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          cd backend
+          pip install -r requirements.txt
+      
+      - name: Run Zara scraper
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+        run: |
+          cd backend/worker/scrapers
+          python run_scraper.py
+      
+      - name: Check scrape stats
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          python -c "
+          from supabase import create_client
+          import os
+          from datetime import datetime, timedelta
+          
+          supabase = create_client(os.getenv('SUPABASE_URL'), os.getenv('SUPABASE_SERVICE_KEY'))
+          
+          cutoff = (datetime.now() - timedelta(hours=24)).isoformat()
+          result = supabase.table('product_sources').select('id', count='exact').gte('created_at', cutoff).execute()
+          
+          print(f'✅ Scraped {result.count} products in last 24 hours')
+          "
+      
+      - name: Notify on failure
+        if: failure()
+        run: |
+          echo "❌ Scraper job failed!"
+          # Add Sentry alert or Slack notification here
